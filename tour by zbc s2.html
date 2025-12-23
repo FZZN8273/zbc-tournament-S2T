@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZBC Tournament - Season 2</title>
+    <style>
+        :root {
+            --primary: #FFD700;
+            --primary-dark: #E6C200;
+            --secondary: #000000;
+            --secondary-light: #1A1A1A;
+            --secondary-lighter: #2A2A2A;
+            --accent: #FF6B00;
+            --text: #FFFFFF;
+            --text-secondary: #BBBBBB;
+            --success: #00C853;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --card-bg: rgba(30, 30, 30, 0.9);
+            --border-radius: 12px;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: var(--secondary);
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            border-bottom: 3px solid var(--primary);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 20px;
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Container */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+
+        .login-title {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            background: var(--secondary);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 16px;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+            background: var(--primary-dark);
+        }
+
+        .admin-login-btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--text-secondary);
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-login-btn:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Admin Secret Modal */
+        .admin-secret-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .admin-secret-content {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 400px;
+            margin: 50px auto;
+            border: 2px solid var(--primary);
+            position: relative;
+            text-align: center;
+        }
+
+        .secret-hint {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .secret-emoji-input {
+            font-size: 40px;
+            text-align: center;
+            height: 80px;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+        }
+
+        .secret-submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Rules Agreement Modal */
+        .rules-agreement {
+            display: none;
+            background: rgba(0, 0, 0, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .rules-agreement-content {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            border: 3px solid var(--danger);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .rules-agreement-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .rules-agreement-header h2 {
+            color: var(--danger);
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .rules-agreement-header h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .warning-box {
+            background: rgba(244, 67, 54, 0.15);
+            border: 2px solid var(--danger);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: var(--danger);
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rules-list {
+            list-style-type: none;
+            padding: 0;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+        }
+
+        .rules-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .rules-list li::before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            font-size: 16px;
+        }
+
+        .rules-list li strong {
+            color: var(--primary);
+        }
+
+        .punishment-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(45deg, var(--danger), #B71C1C);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .warning-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(45deg, var(--warning), #FF6F00);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .agreement-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+        }
+
+        .agreement-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        .agreement-checkbox label {
+            color: var(--text);
+            font-weight: 500;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .agreement-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .agreement-btn:disabled {
+            background: var(--text-secondary);
+            color: var(--secondary);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .agreement-btn:active:not(:disabled) {
+            transform: scale(0.98);
+            background: var(--primary-dark);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .user-header {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .user-details h2 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .user-details p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: rgba(244, 67, 54, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 100px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logout-btn:active {
+            transform: scale(0.98);
+            background: rgba(244, 67, 54, 0.3);
+        }
+
+        /* Deadline Banner */
+        .deadline-banner {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(0, 0, 0, 0.8));
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid var(--danger);
+            text-align: center;
+        }
+
+        .deadline-banner h3 {
+            color: var(--danger);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .deadline-banner .date {
+            color: var(--text);
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Dashboard Tabs */
+        .dashboard-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .dashboard-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dashboard-tab {
+            padding: 14px 20px;
+            background: var(--secondary-light);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: var(--text-secondary);
+            border-radius: 25px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-tab.active {
+            background: var(--primary);
+            color: var(--secondary);
+            border-color: var(--primary);
+            font-weight: bold;
+        }
+
+        .dashboard-tab:active {
+            transform: scale(0.95);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Rules Section */
+        .rules-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--danger);
+        }
+
+        .rules-section h3 {
+            color: var(--danger);
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* Matches Section */
+        .matches-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .matches-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .match-card {
+            background: var(--secondary-light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .team {
+            flex: 1;
+            text-align: center;
+        }
+
+        .team-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .score {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vs {
+            color: var(--text-secondary);
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .score-input-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .score-input {
+            flex: 1;
+            padding: 10px;
+            background: var(--secondary);
+            border: 2px solid var(--primary);
+            color: var(--text);
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .submit-score-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        /* Player Reported Score */
+        .reported-score {
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .reported-score strong {
+            color: var(--success);
+        }
+
+        /* Standings Table */
+        .standings-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .standings-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .standings-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+            background: var(--secondary-light);
+            scrollbar-width: thin;
+        }
+
+        .standings-table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        .standings-table th {
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 12px 8px;
+            font-weight: 700;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .standings-table td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        .position-cell {
+            font-weight: bold;
+            font-size: 16px;
+            width: 40px;
+        }
+
+        .position-1 { color: gold; }
+        .position-2 { color: silver; }
+        .position-3 { color: #CD7F32; }
+
+        .player-name-cell {
+            text-align: left;
+            padding-left: 15px;
+            font-weight: 500;
+        }
+
+        .qualification-status {
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .qualifies {
+            color: var(--success);
+        }
+
+        .not-qualifies {
+            color: var(--danger);
+        }
+
+        /* Qualified Players */
+        .qualified-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--success);
+        }
+
+        .qualified-section h3 {
+            color: var(--success);
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .qualified-players {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .qualified-player {
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .qualified-position {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        /* Group Status */
+        .status-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--warning);
+        }
+
+        .status-section h3 {
+            color: var(--warning);
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .status-card {
+            background: var(--secondary-light);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .current-position {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .status-message {
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .admin-controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-btn {
+            padding: 20px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .admin-btn:active {
+            transform: scale(0.98);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .admin-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        /* Admin Match Card */
+        .admin-match-card {
+            background: var(--secondary-light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .player-reported {
+            background: rgba(0, 200, 83, 0.1);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        /* Top Scores Section */
+        .top-scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .top-score-card {
+            background: var(--secondary-light);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--primary);
+        }
+
+        .top-score-rank {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .admin-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .qualified-players {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logout-btn {
+                width: 100%;
+            }
+            
+            .top-scores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">ZBC</div>
+                <div class="logo-text">
+                    <h1>ZBC TOURNAMENT</h1>
+                    <p>Season 2 - Januari 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="main-content" id="login-screen">
+        <div class="login-container">
+            <div class="login-box">
+                <h2 class="login-title">🎮 LOGIN PEMAIN</h2>
+                <p class="login-subtitle">Masukkan data Anda untuk masuk ke tournament</p>
+                
+                <form id="player-login-form">
+                    <div class="form-group">
+                        <label for="player-name">Nama di Game</label>
+                        <input type="text" id="player-name" placeholder="Masukkan nama di game" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player-wa">Nomor WhatsApp</label>
+                        <input type="tel" id="player-wa" placeholder="628xxxxxxx" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        🚀 MASUK KE TOURNAMENT
+                    </button>
+                </form>
+                
+                <button class="admin-login-btn" id="admin-login-btn">
+                    👑 LOGIN ADMIN
+                </button>
+                
+                <div style="margin-top: 20px; font-size: 12px; color: var(--text-secondary); text-align: center;">
+                    <p>Tournament dimulai: 20-28 Januari 2026</p>
+                    <p>Deadline fase grup: 17 Januari 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Secret Modal -->
+    <div class="admin-secret-modal" id="admin-secret-modal">
+        <div class="admin-secret-content">
+            <h2 style="color: var(--primary); margin-bottom: 10px;">🔐 ADMIN ACCESS</h2>
+            <p class="secret-hint">Masukkan kode rahasia untuk masuk sebagai admin</p>
+            <p class="secret-hint" style="color: var(--warning);">Hint: Cari tahu emoji apa yang disukai admin</p>
+            
+            <input type="text" class="secret-emoji-input" id="secret-emoji" placeholder="?" maxlength="2">
+            
+            <button class="secret-submit-btn" id="secret-submit-btn">
+                🚀 MASUK SEBAGAI ADMIN
+            </button>
+            
+            <button class="admin-login-btn" style="margin-top: 15px;" id="back-to-login">
+                ↩ KEMBALI KE LOGIN
+            </button>
+            
+            <div style="margin-top: 20px; padding: 10px; background: rgba(255, 215, 0, 0.1); border-radius: 8px;">
+                <p style="color: var(--text-secondary); font-size: 12px;">
+                    <strong>Anti Bug Fix:</strong> Tekan tombol apa hayo? jika ada masalah
+                </p>
+                <button style="margin-top: 10px; padding: 10px; width: 100%; background: transparent; 
+                        border: 1px solid var(--primary); color: var(--primary); border-radius: 8px;"
+                        onclick="fixBug()">
+                    FIX BUG @mhzfanz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules Agreement Modal -->
+    <div class="rules-agreement" id="rules-agreement-modal">
+        <div class="rules-agreement-content">
+            <div class="rules-agreement-header">
+                <h2>📜 ATURAN TOURNAMENT</h2>
+                <h3>ZBC SEASON 2 - JANUARI 2026</h3>
+                <p style="color: var(--danger); font-weight: bold; font-size: 18px;">
+                    WAJIB BACA DAN SETUJUI SEBELUM LANJUT!
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <h4>⛔ SANKSI PELANGGARAN ⛔</h4>
+                <p>Melanggar aturan = konsekuensi serius:</p>
+                <p style="margin-top: 10px;">
+                    <span class="punishment-badge">DISKUALIFIKASI</span>
+                    <span class="warning-badge">POTONG POIN</span>
+                    <span class="punishment-badge">WO OTOMATIS</span>
+                </p>
+            </div>
+
+            <ul class="rules-list">
+                <li><strong>Squad bebas</strong> - Tidak ada batasan pemain</li>
+                <li><strong>Sistem turnamen:</strong> Grup + Knockout (16 besar → 8 besar → 4 besar → Juara)</li>
+                <li><strong>Waktu laga:</strong> 8 menit per pertandingan</li>
+                <li><strong>ET/PK:</strong> ON (Extra Time & Penalty aktif)</li>
+                <li><strong>Substitusi:</strong> 6 pemain / Interval 6</li>
+                <li><strong>Kondisi pemain:</strong> Acak</li>
+                <li><strong>Selebrasi:</strong> Bebas (tidak toxic)</li>
+                <li><strong>Dilarang bermain sangkar burung</strong> <span class="punishment-badge">STRICT</span></li>
+                <li><strong>Good attitude wajib!</strong> Toxic report = tindakan admin <span class="warning-badge">WARNING</span></li>
+                <li><strong>1 akun untuk 2 nomor WA</strong> = <span class="punishment-badge">DISKUALIFIKASI LANGSUNG</span></li>
+                <li><strong>Tidak respon 30 menit</strong> sebelum match = <span class="warning-badge">-1 POINT (Grup)</span> / <span class="punishment-badge">WO (Knockout)</span></li>
+                <li><strong>Salah satu tim wajib hubungi lawan</strong> untuk koordinasi</li>
+                <li><strong>DC di tengah pertandingan:</strong> Lanjut sisa waktu, gol tetap dihitung</li>
+                <li><strong>Keputusan admin SAH</strong> dan tidak dapat diganggu gugat <span class="punishment-badge">FINAL</span></li>
+                <li><strong>Nama tim tidak sesuai list:</strong> Bisa rematch, agregat tetap berlaku</li>
+                <li><strong>Pertandingan harus sesuai jadwal</strong> yang ditentukan</li>
+                <li><strong>Laga tunda:</strong> Maksimal 1 jam dari deadline</li>
+                <li><strong>Deadline:</strong> 1 hari tanding - 1 hari cuti - besoknya tanding lagi</li>
+                <li><strong>No kabar 24 jam:</strong> <span class="warning-badge">-2 POINT</span> + <span class="punishment-badge">WO (Knockout)</span></li>
+            </ul>
+
+            <div class="agreement-checkbox">
+                <input type="checkbox" id="agree-rules" required>
+                <label for="agree-rules">
+                    <strong>Saya sudah baca dan pahami semua aturan di atas.</strong><br>
+                    <small style="color: var(--text-secondary);">Saya setuju terima semua sanksi jika melanggar.</small>
+                </label>
+            </div>
+
+            <button class="agreement-btn" id="agree-btn" disabled>
+                ✅ SAYA SETUJU DAN LANJUT
+            </button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="main-content dashboard" id="dashboard">
+        <div class="user-header">
+            <div class="user-info">
+                <div class="user-details">
+                    <h2 id="welcome-message">Selamat Datang!</h2>
+                    <p id="user-group-info">Grup A • 0/5 pertandingan</p>
+                </div>
+                <button class="logout-btn" id="logout-btn">🚪 LOGOUT</button>
+            </div>
+        </div>
+
+        <!-- Deadline Banner -->
+        <div class="deadline-banner">
+            <h3>⏰ DEADLINE PENTING!</h3>
+            <div class="date">17 JANUARI 2026</div>
+            <p style="color: var(--text-secondary); font-size: 14px;">
+                Fase grup harus selesai sebelum deadline. Peringkat 1-2 lolos ke 16 besar!
+            </p>
+        </div>
+
+        <!-- Dashboard Tabs -->
+        <div class="dashboard-tabs">
+            <button class="dashboard-tab active" data-tab="rules">📜 ATURAN</button>
+            <button class="dashboard-tab" data-tab="matches">⚽ LAWAN GRUP</button>
+            <button class="dashboard-tab" data-tab="standings">📊 TABEL GRUP</button>
+            <button class="dashboard-tab" data-tab="qualified">🏆 YANG LOLOS</button>
+            <button class="dashboard-tab" data-tab="status">🎯 STATUS SAYA</button>
+        </div>
+
+        <!-- Rules Tab -->
+        <div class="tab-content active" id="rules-tab">
+            <div class="rules-section">
+                <h3>📜 ATURAN TOURNAMENT</h3>
+                <ul class="rules-list">
+                    <li><strong>Squad bebas</strong> - Tidak ada batasan pemain</li>
+                    <li><strong>Sistem turnamen:</strong> Grup + Knockout (16 besar → 8 besar → 4 besar → Juara)</li>
+                    <li><strong>Waktu laga:</strong> 8 menit per pertandingan</li>
+                    <li><strong>ET/PK:</strong> ON (Extra Time & Penalty aktif)</li>
+                    <li><strong>Substitusi:</strong> 6 pemain / Interval 6</li>
+                    <li><strong>Kondisi pemain:</strong> Acak</li>
+                    <li><strong>Selebrasi:</strong> Bebas (tidak toxic)</li>
+                    <li><strong>Dilarang bermain sangkar burung</strong> <span class="punishment-badge">STRICT</span></li>
+                    <li><strong>Good attitude wajib!</strong> Toxic report = tindakan admin <span class="warning-badge">WARNING</span></li>
+                    <li><strong>1 akun untuk 2 nomor WA</strong> = <span class="punishment-badge">DISKUALIFIKASI LANGSUNG</span></li>
+                    <li><strong>Tidak respon 30 menit</strong> sebelum match = <span class="warning-badge">-1 POINT (Grup)</span> / <span class="punishment-badge">WO (Knockout)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Matches Tab -->
+        <div class="tab-content" id="matches-tab">
+            <div class="matches-section">
+                <h3>⚽ PERTANDINGAN SAYA</h3>
+                <div id="player-matches">
+                    <!-- Data pertandingan akan diisi JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Standings Tab -->
+        <div class="tab-content" id="standings-tab">
+            <div class="standings-section">
+                <h3>📊 KLASEMEN GRUP</h3>
+                <div class="standings-container">
+                    <table class="standings-table" id="group-standings">
+                        <thead>
+                            <tr>
+                                <th>POS</th>
+                                <th>PEMAIN</th>
+                                <th>M</th>
+                                <th>M</th>
+                                <th>S</th>
+                                <th>K</th>
+                                <th>GM</th>
+                                <th>GK</th>
+                                <th>SG</th>
+                                <th>PTS</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data akan diisi JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Qualified Tab -->
+        <div class="tab-content" id="qualified-tab">
+            <div class="qualified-section">
+                <h3>🏆 YANG LOLOS 16 BESAR</h3>
+                <div class="qualified-players" id="qualified-players">
+                    <!-- Data akan diisi JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Tab -->
+        <div class="tab-content" id="status-tab">
+            <div class="status-section">
+                <h3>🎯 STATUS SAYA DI GRUP</h3>
+                <div class="status-card">
+                    <div class="current-position" id="current-position">-</div>
+                    <div class="status-message" id="status-message">Memuat data...</div>
+                    <div style="color: var(--text-secondary); font-size: 14px;">
+                        <div>Pertandingan: <span id="matches-played">0</span>/<span id="total-matches">5</span></div>
+                        <div>Poin: <span id="total-points">0</span></div>
+                        <div>Selisih Gol: <span id="goal-difference">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="main-content admin-panel" id="admin-panel">
+        <div class="admin-header">
+            <div class="user-info">
+                <div class="user-details">
+                    <h2 style="color: var(--primary);">👑 PANEL ADMIN ZBC</h2>
+                    <p>Season 2 - Total: 48 pemain • 8 grup • Deadline: 17 Jan 2026</p>
+                </div>
+                <button class="logout-btn" id="admin-logout-btn">🚪 LOGOUT</button>
+            </div>
+        </div>
+
+        <div class="admin-controls">
+            <button class="admin-btn" id="manage-groups-btn">
+                🎲<br>LIHAT GRUP
+            </button>
+            <button class="admin-btn" id="manage-scores-btn">
+                ⚽<br>ATUR SKOR
+            </button>
+            <button class="admin-btn" id="view-top-scores-btn">
+                🥇<br>TOP SCORE
+            </button>
+            <button class="admin-btn" id="manage-penalties-btn">
+                ⚠️<br>KURANGI POIN
+            </button>
+            <button class="admin-btn" id="view-stats-btn">
+                📊<br>STATISTIK
+            </button>
+        </div>
+
+        <div class="admin-content" id="admin-content">
+            <p style="text-align: center; color: var(--text-secondary);">
+                Pilih menu di atas untuk mengelola tournament
+            </p>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+<script>
+    // Data pemain (48 peserta) - SUDAH DITENTUKAN GRUPNYA
+    const players = [
+        // Grup A
+        {id: 1, name: "agilllfc", wa: "6287863018853", group: "A"},
+        {id: 2, name: "ZAN", wa: "6285693941211", group: "A"},
+        {id: 3, name: "KILLING STARS", wa: "6285822284548", group: "A"},
+        {id: 4, name: "UTC • Bersenadya", wa: "6283135408669", group: "A"},
+        {id: 5, name: "HERMOSATIERRA", wa: "6281224334985", group: "A"},
+        {id: 6, name: "Maybe It's In", wa: "601172936303", group: "A"},
+        
+        // Grup B
+        {id: 7, name: "The Sparta04", wa: "6287732568345", group: "B"},
+        {id: 8, name: "D kenzz", wa: "6288271581569", group: "B"},
+        {id: 9, name: "FA•Old City", wa: "62895334226139", group: "B"},
+        {id: 10, name: "AQNissa", wa: "60177672942", group: "B"},
+        {id: 11, name: "BC · khfii", wa: "6289668748111", group: "B"},
+        {id: 12, name: "NANGKA MUDA", wa: "6285395628364", group: "B"},
+        
+        // Grup C
+        {id: 13, name: "gawat FC", wa: "6283844357624", group: "C"},
+        {id: 14, name: "THE KING RIZZ(anti kalah)", wa: "6283146471136", group: "C"},
+        {id: 15, name: "AE•RIZKY", wa: "62895622148323", group: "C"},
+        {id: 16, name: "AnakBurn", wa: "60182594395", group: "C"},
+        {id: 17, name: "Sunderland RWB", wa: "6287889626734", group: "C"},
+        {id: 18, name: "Konami_Cemilan_", wa: "6283150733499", group: "C"},
+        
+        // Grup D
+        {id: 19, name: "Bintaro FC", wa: "6289507461705", group: "D"},
+        {id: 20, name: "BC Oreo", wa: "6285600578328", group: "D"},
+        {id: 21, name: "Golem FC", wa: "6285727232300", group: "D"},
+        {id: 22, name: "Mansur united", wa: "6285820601746", group: "D"},
+        {id: 23, name: "I Love You", wa: "6285828711623", group: "D"},
+        {id: 24, name: "CONPUS FC", wa: "6285752616581", group: "D"},
+        
+        // Grup E
+        {id: 25, name: "FA•Moeruken", wa: "6289626907952", group: "E"},
+        {id: 26, name: "2ua6nam", wa: "6281361279478", group: "E"},
+        {id: 27, name: "GG LONGBALL", wa: "62895620712815", group: "E"},
+        {id: 28, name: "STARS FC", wa: "6289697238161", group: "E"},
+        {id: 29, name: "Mbuki", wa: "6281234204421", group: "E"},
+        {id: 30, name: "Bravion", wa: "6281521788820", group: "E"},
+        
+        // Grup F
+        {id: 31, name: "IDN", wa: "6285559495595", group: "F"},
+        {id: 32, name: "DWN•EBEM CF", wa: "6283176125552", group: "F"},
+        {id: 33, name: "Dwn• Rafflesia", wa: "6282182060562", group: "F"},
+        {id: 34, name: "DWN•|•fuluss", wa: "6287863805528", group: "F"},
+        {id: 35, name: "KSSF × KRANATO", wa: "6281223867608", group: "F"},
+        {id: 36, name: "NandoTheGreat", wa: "6285857867335", group: "F"},
+        
+        // Grup G
+        {id: 37, name: "Artemis Glory", wa: "6282384183039", group: "G"},
+        {id: 38, name: "SOSIS_GACOR", wa: "6288219659034", group: "G"},
+        {id: 39, name: "GHOST SQUADRON", wa: "6281314046926", group: "G"},
+        {id: 40, name: "Kovertsall", wa: "6288289519440", group: "G"},
+        {id: 41, name: "Berneqolboyy", wa: "6283850130634", group: "G"},
+        {id: 42, name: "elpieroo_ (hidup bansos)", wa: "6285715384805", group: "G"},
+        
+        // Grup H
+        {id: 43, name: "FEC PERSIPASI BEKASI", wa: "6282125048821", group: "H"},
+        {id: 44, name: "SELANG BOJONG FC", wa: "6287873512150", group: "H"},
+        {id: 45, name: "NVY•LAUK", wa: "6285793823287", group: "H"},
+        {id: 46, name: "NVY • rlktwntyy", wa: "6281393371115", group: "H"},
+        {id: 47, name: "DMS • HASTA", wa: "6289505769617", group: "H"},
+        {id: 48, name: "mdw", wa: "6285751847989", group: "H"}
+    ];
+
+    // Data turnamen
+    let matches = JSON.parse(localStorage.getItem('zbc_matches')) || [];
+    let penalties = JSON.parse(localStorage.getItem('zbc_penalties')) || [];
+    let playerScores = JSON.parse(localStorage.getItem('zbc_player_scores')) || [];
+    let currentUser = JSON.parse(localStorage.getItem('zbc_current_user'));
+    let isAdmin = localStorage.getItem('zbc_is_admin') === 'true';
+    let hasAgreedToRules = localStorage.getItem('zbc_rules_agreed') === 'true';
+
+    // Deadline fase grup: 17 Januari 2026
+    const GROUP_PHASE_DEADLINE = new Date(2026, 0, 17).getTime();
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if already logged in
+        if (currentUser && hasAgreedToRules) {
+            if (isAdmin) {
+                showAdminPanel();
+            } else {
+                showDashboard();
+            }
+        } else {
+            showLoginScreen();
+        }
+        
+        // Initialize event listeners
+        initializeEventListeners();
+        
+        // Generate matches jika belum ada
+        if (matches.length === 0) {
+            generateMatches();
+        }
+    });
+
+    // Generate matches untuk semua grup
+    function generateMatches() {
+        matches = [];
+        let matchId = 1;
+        
+        // Buat grup berdasarkan data pemain
+        const groups = {};
+        players.forEach(player => {
+            if (!groups[player.group]) {
+                groups[player.group] = [];
+            }
+            groups[player.group].push(player);
+        });
+        
+        // Generate pertandingan untuk setiap grup
+        Object.keys(groups).forEach(groupName => {
+            const groupPlayers = groups[groupName];
+            
+            for (let i = 0; i < groupPlayers.length; i++) {
+                for (let j = i + 1; j < groupPlayers.length; j++) {
+                    matches.push({
+                        id: matchId++,
+                        group: groupName,
+                        home: groupPlayers[i],
+                        away: groupPlayers[j],
+                        homeScore: null,
+                        awayScore: null,
+                        played: false,
+                        date: `Matchday ${Math.floor((matchId - 2) / 3) % 5 + 1}`
+                    });
+                }
+            }
+        });
+        
+        localStorage.setItem('zbc_matches', JSON.stringify(matches));
+    }
+
+    // Initialize all event listeners
+    function initializeEventListeners() {
+        // Player login form
+        document.getElementById('player-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            handlePlayerLogin();
+        });
+        
+        // Admin login button
+        document.getElementById('admin-login-btn').addEventListener('click', function() {
+            document.getElementById('admin-secret-modal').style.display = 'flex';
+        });
+        
+        // Back to login from admin modal
+        document.getElementById('back-to-login').addEventListener('click', function() {
+            document.getElementById('admin-secret-modal').style.display = 'none';
+        });
+        
+        // Admin secret submit
+        document.getElementById('secret-submit-btn').addEventListener('click', handleAdminLogin);
+        
+        // Rules agreement
+        const agreeCheckbox = document.getElementById('agree-rules');
+        const agreeBtn = document.getElementById('agree-btn');
+        
+        agreeCheckbox.addEventListener('change', function() {
+            agreeBtn.disabled = !this.checked;
+        });
+        
+        agreeBtn.addEventListener('click', function() {
+            if (!agreeCheckbox.checked) {
+                alert('❌ Harus centang persetujuan terlebih dahulu!');
+                return;
+            }
+            
+            localStorage.setItem('zbc_rules_agreed', 'true');
+            hasAgreedToRules = true;
+            document.getElementById('rules-agreement-modal').style.display = 'none';
+            showDashboard();
+        });
+        
+        // Logout buttons
+        document.getElementById('logout-btn').addEventListener('click', logout);
+        document.getElementById('admin-logout-btn').addEventListener('click', logout);
+        
+        // Dashboard tabs
+        document.querySelectorAll('.dashboard-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                switchDashboardTab(this.dataset.tab);
+            });
+        });
+        
+        // Admin control buttons
+        document.getElementById('manage-groups-btn').addEventListener('click', manageGroups);
+        document.getElementById('manage-scores-btn').addEventListener('click', manageScores);
+        document.getElementById('view-top-scores-btn').addEventListener('click', viewTopScores);
+        document.getElementById('manage-penalties-btn').addEventListener('click', managePenalties);
+        document.getElementById('view-stats-btn').addEventListener('click', viewStats);
+    }
+
+    // Show login screen
+    function showLoginScreen() {
+        document.getElementById('login-screen').style.display = 'block';
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'none';
+        document.getElementById('rules-agreement-modal').style.display = 'none';
+        document.getElementById('admin-secret-modal').style.display = 'none';
+    }
+
+    // Handle player login
+    function handlePlayerLogin() {
+        const playerName = document.getElementById('player-name').value.trim();
+        const playerWA = document.getElementById('player-wa').value.trim().replace(/\D/g, '');
+        
+        if (!playerName || !playerWA) {
+            alert('Harap isi semua field!');
+            return;
+        }
+        
+        showLoading();
+        
+        setTimeout(() => {
+            const player = players.find(p => 
+                p.name.toLowerCase() === playerName.toLowerCase() && 
+                p.wa.includes(playerWA)
+            );
+            
+            if (player) {
+                currentUser = player;
+                isAdmin = false;
+                localStorage.setItem('zbc_current_user', JSON.stringify(player));
+                localStorage.setItem('zbc_is_admin', 'false');
+                
+                if (!hasAgreedToRules) {
+                    document.getElementById('rules-agreement-modal').style.display = 'flex';
+                    document.getElementById('login-screen').style.display = 'none';
+                } else {
+                    showDashboard();
+                }
+            } else {
+                alert('Data tidak ditemukan! Pastikan nama dan nomor WA sesuai dengan pendaftaran.');
+            }
+            
+            hideLoading();
+        }, 500);
+    }
+
+    // Handle admin login
+    function handleAdminLogin() {
+        const secretEmoji = document.getElementById('secret-emoji').value.trim();
+        
+        if (!secretEmoji) {
+            alert('Masukkan kode rahasia!');
+            return;
+        }
+        
+        // Kode rahasia adalah 🐻
+        if (secretEmoji === '🐻') {
+            showLoading();
+            
+            setTimeout(() => {
+                currentUser = { name: 'ADMIN ZBC', id: 999 };
+                isAdmin = true;
+                localStorage.setItem('zbc_current_user', JSON.stringify(currentUser));
+                localStorage.setItem('zbc_is_admin', 'true');
+                
+                document.getElementById('admin-secret-modal').style.display = 'none';
+                showAdminPanel();
+                hideLoading();
+            }, 500);
+        } else {
+            alert('❌ Kode salah! Coba lagi.');
+        }
+    }
+
+    // Show dashboard
+    function showDashboard() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        document.getElementById('admin-panel').style.display = 'none';
+        document.getElementById('rules-agreement-modal').style.display = 'none';
+        
+        document.getElementById('welcome-message').textContent = currentUser.name;
+        
+        document.getElementById('user-group-info').textContent = 
+            `Grup ${currentUser.group} • ${getPlayerMatchesPlayed(currentUser.id, currentUser.group)}/5 pertandingan`;
+        
+        updatePlayerMatches();
+        updateStandings();
+        updateQualifiedPlayers();
+        updatePlayerStatus();
+        
+        switchDashboardTab('rules');
+    }
+
+    // Switch dashboard tab
+    function switchDashboardTab(tab) {
+        document.querySelectorAll('.dashboard-tab').forEach(t => {
+            t.classList.remove('active');
+        });
+        
+        document.querySelector(`.dashboard-tab[data-tab="${tab}"]`).classList.add('active');
+        
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        document.getElementById(`${tab}-tab`).classList.add('active');
+    }
+
+    // Get player matches played
+    function getPlayerMatchesPlayed(playerId, groupName) {
+        const playerMatches = matches.filter(m => 
+            m.group === groupName && 
+            (m.home.id === playerId || m.away.id === playerId) &&
+            m.played
+        );
+        
+        return playerMatches.length;
+    }
+
+    // Update player matches dengan fitur DM lawan
+    function updatePlayerMatches() {
+        if (!currentUser) return;
+        
+        const playerMatches = matches.filter(m => 
+            m.group === currentUser.group && 
+            (m.home.id === currentUser.id || m.away.id === currentUser.id)
+        );
+        
+        let html = '';
+        
+        if (playerMatches.length === 0) {
+            html = '<p style="text-align: center; color: var(--text-secondary);">Belum ada jadwal pertandingan</p>';
+        } else {
+            playerMatches.forEach(match => {
+                const isHome = match.home.id === currentUser.id;
+                const player = isHome ? match.home : match.away;
+                const opponent = isHome ? match.away : match.home;
+                const playerScore = isHome ? match.homeScore : match.awayScore;
+                const opponentScore = isHome ? match.awayScore : match.homeScore;
+                
+                // Cek apakah skor sudah dilaporkan pemain
+                const playerReport = playerScores.find(ps => 
+                    ps.matchId === match.id && ps.reportedBy === currentUser.id
+                );
+                
+                html += `
+                    <div class="match-card">
+                        <div class="match-teams">
+                            <div class="team">
+                                <div class="team-name">${player.name}</div>
+                                <div class="score">${match.played ? playerScore : '-'}</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <div class="team-name">${opponent.name}</div>
+                                <div class="score">${match.played ? opponentScore : '-'}</div>
+                            </div>
+                        </div>
+                        
+                        ${playerReport ? `
+                            <div class="reported-score">
+                                <strong>📤 Anda sudah melaporkan skor:</strong><br>
+                                ${playerReport.homeScore} - ${playerReport.awayScore}
+                                <div style="font-size: 10px; color: var(--text-secondary); margin-top: 3px;">
+                                    Menunggu konfirmasi admin
+                                </div>
+                            </div>
+                        ` : !match.played ? `
+                            <div class="score-input-form">
+                                <input type="number" class="score-input" placeholder="Skor ${player.name}" 
+                                       id="player-score-${match.id}" min="0" max="20">
+                                <input type="number" class="score-input" placeholder="Skor ${opponent.name}" 
+                                       id="opponent-score-${match.id}" min="0" max="20">
+                                <button class="submit-score-btn" onclick="submitScore(${match.id}, ${isHome})">
+                                    📤 LAPORKAN SKOR
+                                </button>
+                            </div>
+                        ` : `
+                            <div style="text-align: center; margin-top: 10px; color: ${playerScore > opponentScore ? 'var(--success)' : playerScore < opponentScore ? 'var(--danger)' : 'var(--warning)'};">
+                                ${playerScore > opponentScore ? 'MENANG' : playerScore < opponentScore ? 'KALAH' : 'SERI'}
+                            </div>
+                        `}
+                        
+                        <!-- Tombol WhatsApp untuk DM lawan -->
+                        <a href="https://wa.me/${opponent.wa}?text=Halo%20${opponent.name}%2C%20saya%20${player.name}%20dari%20ZBC%20Tournament%20Season%202.%20Mau%20koordinasi%20pertandingan%20kita%20di%20Grup%20${currentUser.group}%20ya%20🙏" 
+                           class="whatsapp-btn" target="_blank">
+                            📱 Hubungi ${opponent.name} via WA
+                        </a>
+                    </div>
+                `;
+            });
+        }
+        
+        document.getElementById('player-matches').innerHTML = html;
+    }
+
+    // Submit score (global function) - skor dilaporkan pemain
+    window.submitScore = function(matchId, isHome) {
+        const playerScore = parseInt(document.getElementById(`player-score-${matchId}`).value);
+        const opponentScore = parseInt(document.getElementById(`opponent-score-${matchId}`).value);
+        
+        if (isNaN(playerScore) || isNaN(opponentScore)) {
+            alert('Masukkan skor yang valid!');
+            return;
+        }
+        
+        if (confirm(`Konfirmasi laporan skor: ${playerScore} - ${opponentScore}\n\nSkor akan dikirim ke admin untuk verifikasi.`)) {
+            const matchIndex = matches.findIndex(m => m.id === matchId);
+            if (matchIndex !== -1) {
+                // Simpan laporan skor pemain
+                const playerReport = {
+                    matchId: matchId,
+                    reportedBy: currentUser.id,
+                    reporterName: currentUser.name,
+                    homeScore: isHome ? playerScore : opponentScore,
+                    awayScore: isHome ? opponentScore : playerScore,
+                    reportedAt: new Date().toLocaleString('id-ID'),
+                    status: 'pending'
+                };
+                
+                playerScores.push(playerReport);
+                localStorage.setItem('zbc_player_scores', JSON.stringify(playerScores));
+                
+                updatePlayerMatches();
+                
+                alert('✅ Skor berhasil dilaporkan! Admin akan memverifikasi skor Anda.');
+            }
+        }
+    };
+
+    // Update standings
+    function updateStandings() {
+        if (!currentUser) return;
+        
+        const groupMatches = matches.filter(m => m.group === currentUser.group);
+        const groupPlayers = players.filter(p => p.group === currentUser.group);
+        const playerStats = {};
+        
+        groupPlayers.forEach(player => {
+            playerStats[player.id] = {
+                name: player.name,
+                matches: 0,
+                wins: 0,
+                draws: 0,
+                losses: 0,
+                goalsFor: 0,
+                goalsAgainst: 0,
+                goalDifference: 0,
+                points: 0
+            };
+        });
+        
+        groupMatches.forEach(match => {
+            if (match.played) {
+                const homeStats = playerStats[match.home.id];
+                const awayStats = playerStats[match.away.id];
+                
+                homeStats.matches++;
+                awayStats.matches++;
+                
+                homeStats.goalsFor += match.homeScore;
+                homeStats.goalsAgainst += match.awayScore;
+                awayStats.goalsFor += match.awayScore;
+                awayStats.goalsAgainst += match.homeScore;
+                
+                if (match.homeScore > match.awayScore) {
+                    homeStats.wins++;
+                    homeStats.points += 3;
+                    awayStats.losses++;
+                } else if (match.homeScore < match.awayScore) {
+                    awayStats.wins++;
+                    awayStats.points += 3;
+                    homeStats.losses++;
+                } else {
+                    homeStats.draws++;
+                    awayStats.draws++;
+                    homeStats.points += 1;
+                    awayStats.points += 1;
+                }
+            }
+        });
+        
+        // Apply penalties
+        penalties.forEach(penalty => {
+            if (playerStats[penalty.playerId]) {
+                playerStats[penalty.playerId].points -= penalty.points;
+                if (playerStats[penalty.playerId].points < 0) {
+                    playerStats[penalty.playerId].points = 0;
+                }
+            }
+        });
+        
+        Object.values(playerStats).forEach(stats => {
+            stats.goalDifference = stats.goalsFor - stats.goalsAgainst;
+        });
+        
+        const standings = Object.values(playerStats).sort((a, b) => {
+            if (b.points !== a.points) return b.points - a.points;
+            if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
+            if (b.goalsFor !== a.goalsFor) return b.goalsFor - a.goalsFor;
+            return a.name.localeCompare(b.name);
+        });
+        
+        let html = '';
+        standings.forEach((player, index) => {
+            const isCurrentUser = player.name === currentUser.name;
+            const posClass = index < 3 ? `position-${index + 1}` : '';
+            const qualifies = index < 2 ? 'LOLOS' : 'GUGUR';
+            const qualifyClass = index < 2 ? 'qualifies' : 'not-qualifies';
+            
+            html += `
+                <tr style="${isCurrentUser ? 'background: rgba(255, 215, 0, 0.1);' : ''}">
+                    <td class="position-cell ${posClass}">${index + 1}</td>
+                    <td class="player-name-cell">${player.name}</td>
+                    <td>${player.matches}</td>
+                    <td>${player.wins}</td>
+                    <td>${player.draws}</td>
+                    <td>${player.losses}</td>
+                    <td>${player.goalsFor}</td>
+                    <td>${player.goalsAgainst}</td>
+                    <td>${player.goalDifference}</td>
+                    <td><strong>${player.points}</strong></td>
+                    <td class="qualification-status ${qualifyClass}">
+                        ${qualifies}
+                    </td>
+                </tr>
+            `;
+        });
+        
+        document.querySelector('#group-standings tbody').innerHTML = html;
+    }
+
+    // Update qualified players
+    function updateQualifiedPlayers() {
+        if (!currentUser) return;
+        
+        const groupMatches = matches.filter(m => m.group === currentUser.group);
+        const groupPlayers = players.filter(p => p.group === currentUser.group);
+        const playerStats = {};
+        
+        groupPlayers.forEach(player => {
+            playerStats[player.id] = {
+                name: player.name,
+                points: 0,
+                goalDifference: 0
+            };
+        });
+        
+        groupMatches.forEach(match => {
+            if (match.played) {
+                const homeStats = playerStats[match.home.id];
+                const awayStats = playerStats[match.away.id];
+                
+                if (match.homeScore > match.awayScore) {
+                    homeStats.points += 3;
+                } else if (match.homeScore < match.awayScore) {
+                    awayStats.points += 3;
+                } else {
+                    homeStats.points += 1;
+                    awayStats.points += 1;
+                }
+                
+                homeStats.goalDifference += (match.homeScore - match.awayScore);
+                awayStats.goalDifference += (match.awayScore - match.homeScore);
+            }
+        });
+        
+        // Apply penalties
+        penalties.forEach(penalty => {
+            if (playerStats[penalty.playerId]) {
+                playerStats[penalty.playerId].points -= penalty.points;
+                if (playerStats[penalty.playerId].points < 0) {
+                    playerStats[penalty.playerId].points = 0;
+                }
+            }
+        });
+        
+        const standings = Object.values(playerStats).sort((a, b) => {
+            if (b.points !== a.points) return b.points - a.points;
+            return b.goalDifference - a.goalDifference;
+        });
+        
+        const qualified = standings.slice(0, 2);
+        
+        let html = '';
+        qualified.forEach((player, index) => {
+            html += `
+                <div class="qualified-player">
+                    <div class="qualified-position">${index + 1}</div>
+                    <div style="font-weight: bold; margin-bottom: 5px;">${player.name}</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        ${player.points} poin • GD: ${player.goalDifference}
+                    </div>
+                </div>
+            `;
+        });
+        
+        document.getElementById('qualified-players').innerHTML = html;
+    }
+
+    // Update player status
+    function updatePlayerStatus() {
+        if (!currentUser) return;
+        
+        const groupMatches = matches.filter(m => m.group === currentUser.group);
+        const groupPlayers = players.filter(p => p.group === currentUser.group);
+        const playerStats = {};
+        
+        groupPlayers.forEach(player => {
+            playerStats[player.id] = {
+                name: player.name,
+                matches: 0,
+                wins: 0,
+                draws: 0,
+                losses: 0,
+                goalsFor: 0,
+                goalsAgainst: 0,
+                points: 0
+            };
+        });
+        
+        groupMatches.forEach(match => {
+            if (match.played) {
+                const homeStats = playerStats[match.home.id];
+                const awayStats = playerStats[match.away.id];
+                
+                homeStats.matches++;
+                awayStats.matches++;
+                homeStats.goalsFor += match.homeScore;
+                homeStats.goalsAgainst += match.awayScore;
+                awayStats.goalsFor += match.awayScore;
+                awayStats.goalsAgainst += match.homeScore;
+                
+                if (match.homeScore > match.awayScore) {
+                    homeStats.wins++;
+                    homeStats.points += 3;
+                    awayStats.losses++;
+                } else if (match.homeScore < match.awayScore) {
+                    awayStats.wins++;
+                    awayStats.points += 3;
+                    homeStats.losses++;
+                } else {
+                    homeStats.draws++;
+                    awayStats.draws++;
+                    homeStats.points += 1;
+                    awayStats.points += 1;
+                }
+            }
+        });
+        
+        // Apply penalties
+        penalties.forEach(penalty => {
+            if (playerStats[penalty.playerId]) {
+                playerStats[penalty.playerId].points -= penalty.points;
+                if (playerStats[penalty.playerId].points < 0) {
+                    playerStats[penalty.playerId].points = 0;
+                }
+            }
+        });
+        
+        const standings = Object.values(playerStats).sort((a, b) => {
+            if (b.points !== a.points) return b.points - a.points;
+            return b.goalsFor - a.goalsFor;
+        });
+        
+        const playerPosition = standings.findIndex(p => p.name === currentUser.name) + 1;
+        const playerStat = playerStats[currentUser.id];
+        
+        document.getElementById('current-position').textContent = `P${playerPosition}`;
+        document.getElementById('matches-played').textContent = playerStat.matches;
+        document.getElementById('total-matches').textContent = '5';
+        document.getElementById('total-points').textContent = playerStat.points;
+        document.getElementById('goal-difference').textContent = (playerStat.goalsFor - playerStat.goalsAgainst);
+        
+        if (playerPosition <= 2) {
+            document.getElementById('status-message').innerHTML = 
+                `<span style="color: var(--success);">✅ Anda lolos ke 16 besar!</span>`;
+        } else if (playerPosition <= 4) {
+            document.getElementById('status-message').innerHTML = 
+                `<span style="color: var(--warning);">⚠️ Bersaing ketat, masih ada peluang!</span>`;
+        } else {
+            document.getElementById('status-message').innerHTML = 
+                `<span style="color: var(--danger);">❌ Perlu usaha lebih!</span>`;
+        }
+    }
+
+    // Show admin panel
+    function showAdminPanel() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        document.getElementById('rules-agreement-modal').style.display = 'none';
+        document.getElementById('admin-secret-modal').style.display = 'none';
+    }
+
+    // Admin functions
+    function manageGroups() {
+        let html = '<h3 style="color: var(--primary); margin-bottom: 20px;">🎲 GRUP TOURNAMENT</h3>';
+        
+        // Buat objek untuk mengelompokkan pemain per grup
+        const groups = {};
+        players.forEach(player => {
+            if (!groups[player.group]) {
+                groups[player.group] = [];
+            }
+            groups[player.group].push(player);
+        });
+        
+        // Tampilkan setiap grup
+        Object.keys(groups).sort().forEach(groupName => {
+            const groupPlayers = groups[groupName];
+            
+            html += `
+                <div style="margin-bottom: 20px; padding: 15px; background: var(--secondary-light); border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">Grup ${groupName}</h4>
+                    <div style="color: var(--text); font-size: 14px; line-height: 1.6;">
+                        ${groupPlayers.map((p, idx) => `${idx + 1}. ${p.name} (${p.wa})`).join('<br>')}
+                    </div>
+                </div>
+            `;
+        });
+        
+        document.getElementById('admin-content').innerHTML = html;
+    }
+
+    function manageScores() {
+        let html = '<h3 style="color: var(--primary); margin-bottom: 20px;">⚽ KELOLA SKOR</h3>';
+        
+        // Tampilkan laporan skor dari pemain
+        const pendingReports = playerScores.filter(ps => ps.status === 'pending');
+        if (pendingReports.length > 0) {
+            html += `
+                <div style="margin-bottom: 30px; padding: 15px; background: rgba(255, 215, 0, 0.1); border-radius: 8px; border: 1px solid var(--primary);">
+                    <h4 style="color: var(--warning); margin-bottom: 10px;">📤 LAPORAN SKOR DARI PEMAIN</h4>
+            `;
+            
+            pendingReports.forEach(report => {
+                const match = matches.find(m => m.id === report.matchId);
+                if (match) {
+                    html += `
+                        <div class="admin-match-card">
+                            <div style="font-weight: bold; margin-bottom: 5px;">
+                                ${match.home.name} vs ${match.away.name} (Grup ${match.group})
+                            </div>
+                            <div style="color: var(--text-secondary); font-size: 12px; margin-bottom: 10px;">
+                                Dilaporkan oleh: ${report.reporterName} (${report.reportedAt})
+                            </div>
+                            <div style="font-size: 18px; font-weight: bold; color: var(--primary); margin-bottom: 10px;">
+                                Skor yang dilaporkan: ${report.homeScore} - ${report.awayScore}
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button style="flex: 1; padding: 8px; background: var(--success); color: white; border: none; border-radius: 6px;"
+                                        onclick="approvePlayerScore(${report.matchId}, ${report.reportedBy})">
+                                    ✅ TERIMA
+                                </button>
+                                <button style="flex: 1; padding: 8px; background: var(--danger); color: white; border: none; border-radius: 6px;"
+                                        onclick="rejectPlayerScore(${report.matchId}, ${report.reportedBy})">
+                                    ❌ TOLAK
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            html += '</div>';
+        }
+        
+        html += '<h4 style="color: var(--primary); margin-bottom: 15px;">SETEL SKOR PERTANDINGAN</h4>';
+        
+        matches.forEach(match => {
+            html += `
+                <div class="admin-match-card">
+                    <div style="color: var(--text); font-size: 14px; margin-bottom: 10px;">
+                        <strong>Grup ${match.group}</strong> • ${match.date}
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                        <div style="flex: 1; text-align: center;">
+                            <div>${match.home.name}</div>
+                            <input type="number" id="admin-home-${match.id}" value="${match.homeScore || ''}" 
+                                   style="width: 60px; padding: 8px; text-align: center; margin-top: 5px;"
+                                   min="0" max="20">
+                        </div>
+                        <div style="margin: 0 10px; font-weight: bold;">VS</div>
+                        <div style="flex: 1; text-align: center;">
+                            <div>${match.away.name}</div>
+                            <input type="number" id="admin-away-${match.id}" value="${match.awayScore || ''}" 
+                                   style="width: 60px; padding: 8px; text-align: center; margin-top: 5px;"
+                                   min="0" max="20">
+                        </div>
+                    </div>
+                    <button style="width: 100%; padding: 8px; background: var(--primary); color: var(--secondary); 
+                            border: none; border-radius: 6px; font-size: 14px;"
+                            onclick="saveAdminScore(${match.id})">
+                        💾 SIMPAN SKOR
+                    </button>
+                </div>
+            `;
+        });
+        
+        document.getElementById('admin-content').innerHTML = html;
+    }
+
+    // Global function for saving admin score
+    window.saveAdminScore = function(matchId) {
+        const homeScore = parseInt(document.getElementById(`admin-home-${matchId}`).value);
+        const awayScore = parseInt(document.getElementById(`admin-away-${matchId}`).value);
+        
+        if (isNaN(homeScore) || isNaN(awayScore)) {
+            alert('Masukkan skor yang valid!');
+            return;
+        }
+        
+        const matchIndex = matches.findIndex(m => m.id === matchId);
+        if (matchIndex !== -1) {
+            matches[matchIndex].homeScore = homeScore;
+            matches[matchIndex].awayScore = awayScore;
+            matches[matchIndex].played = true;
+            matches[matchIndex].reportedBy = 'Admin';
+            localStorage.setItem('zbc_matches', JSON.stringify(matches));
+            
+            // Update status laporan pemain jika ada
+            const playerReportIndex = playerScores.findIndex(ps => 
+                ps.matchId === matchId && ps.status === 'pending'
+            );
+            if (playerReportIndex !== -1) {
+                playerScores[playerReportIndex].status = 'approved_by_admin';
+                localStorage.setItem('zbc_player_scores', JSON.stringify(playerScores));
+            }
+            
+            alert('✅ Skor berhasil disimpan!');
+            manageScores();
+        }
+    };
+
+    // Global function untuk approve skor pemain
+    window.approvePlayerScore = function(matchId, reporterId) {
+        const matchIndex = matches.findIndex(m => m.id === matchId);
+        const reportIndex = playerScores.findIndex(ps => 
+            ps.matchId === matchId && ps.reportedBy === reporterId && ps.status === 'pending'
+        );
+        
+        if (matchIndex !== -1 && reportIndex !== -1) {
+            const report = playerScores[reportIndex];
+            matches[matchIndex].homeScore = report.homeScore;
+            matches[matchIndex].awayScore = report.awayScore;
+            matches[matchIndex].played = true;
+            matches[matchIndex].reportedBy = report.reporterName;
+            
+            playerScores[reportIndex].status = 'approved';
+            
+            localStorage.setItem('zbc_matches', JSON.stringify(matches));
+            localStorage.setItem('zbc_player_scores', JSON.stringify(playerScores));
+            
+            alert('✅ Skor pemain berhasil diterima!');
+            manageScores();
+        }
+    };
+
+    // Global function untuk reject skor pemain
+    window.rejectPlayerScore = function(matchId, reporterId) {
+        const reportIndex = playerScores.findIndex(ps => 
+            ps.matchId === matchId && ps.reportedBy === reporterId && ps.status === 'pending'
+        );
+        
+        if (reportIndex !== -1) {
+            playerScores[reportIndex].status = 'rejected';
+            localStorage.setItem('zbc_player_scores', JSON.stringify(playerScores));
+            
+            alert('❌ Laporan skor ditolak!');
+            manageScores();
+        }
+    };
+
+    function viewTopScores() {
+        // Hitung statistik gol
+        const playerStats = {};
+        
+        players.forEach(player => {
+            playerStats[player.id] = {
+                name: player.name,
+                group: player.group,
+                goals: 0,
+                matches: 0,
+                wins: 0
+            };
+        });
+        
+        matches.forEach(match => {
+            if (match.played) {
+                playerStats[match.home.id].goals += match.homeScore;
+                playerStats[match.home.id].matches += 1;
+                playerStats[match.away.id].goals += match.awayScore;
+                playerStats[match.away.id].matches += 1;
+                
+                if (match.homeScore > match.awayScore) {
+                    playerStats[match.home.id].wins += 1;
+                } else if (match.homeScore < match.awayScore) {
+                    playerStats[match.away.id].wins += 1;
+                }
+            }
+        });
+        
+        // Ubah ke array dan sort berdasarkan gol
+        const statsArray = Object.values(playerStats)
+            .filter(p => p.goals > 0)
+            .sort((a, b) => b.goals - b.goals || b.wins - a.wins);
+        
+        let html = '<h3 style="color: var(--primary); margin-bottom: 20px;">🥇 TOP SCORERS</h3>';
+        
+        if (statsArray.length === 0) {
+            html += '<p style="text-align: center; color: var(--text-secondary); padding: 20px;">Belum ada data gol</p>';
+        } else {
+            html += '<div class="top-scores-grid">';
+            
+            statsArray.slice(0, 10).forEach((player, index) => {
+                const rankColors = ['#FFD700', '#C0C0C0', '#CD7F32', '#1E90FF', '#1E90FF'];
+                const rankColor = index < 3 ? rankColors[index] : 'var(--primary)';
+                
+                html += `
+                    <div class="top-score-card">
+                        <div class="top-score-rank" style="background: ${rankColor};">${index + 1}</div>
+                        <div style="font-weight: bold; margin-bottom: 5px;">${player.name}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 5px;">
+                            Grup ${player.group}
+                        </div>
+                        <div style="font-size: 24px; font-weight: bold; color: var(--primary); margin: 10px 0;">
+                            ${player.goals} Gol
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">
+                            ${player.matches} match • ${player.wins} menang
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+        }
+        
+        // Tambah statistik laporan skor pemain
+        const pendingReports = playerScores.filter(ps => ps.status === 'pending').length;
+        const approvedReports = playerScores.filter(ps => ps.status === 'approved' || ps.status === 'approved_by_admin').length;
+        const rejectedReports = playerScores.filter(ps => ps.status === 'rejected').length;
+        
+        html += `
+            <div style="margin-top: 30px; padding: 20px; background: var(--secondary-light); border-radius: 8px;">
+                <h4 style="color: var(--primary); margin-bottom: 15px;">📊 STATISTIK LAPORAN SKOR</h4>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;">
+                    <div>
+                        <div style="font-size: 24px; color: var(--warning); font-weight: bold;">${pendingReports}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Menunggu</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; color: var(--success); font-weight: bold;">${approvedReports}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Diterima</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; color: var(--danger); font-weight: bold;">${rejectedReports}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Ditolak</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('admin-content').innerHTML = html;
+    }
+
+    function managePenalties() {
+        let html = '<h3 style="color: var(--primary); margin-bottom: 20px;">⚠️ KURANGI POIN PEMAIN</h3>';
+        
+        html += `
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: var(--text); margin-bottom: 8px;">Pilih Pemain:</label>
+                <select id="penalty-player" style="width: 100%; padding: 10px; background: var(--secondary); 
+                        color: var(--text); border: 1px solid var(--primary); border-radius: 6px;">
+                    <option value="">-- Pilih Pemain --</option>
+        `;
+        
+        players.forEach(player => {
+            html += `<option value="${player.id}">${player.name} (Grup ${player.group})</option>`;
+        });
+        
+        html += `
+                </select>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: var(--text); margin-bottom: 8px;">Jumlah Pengurangan Poin:</label>
+                <input type="number" id="penalty-points" min="1" max="10" value="1" 
+                       style="width: 100%; padding: 10px; background: var(--secondary); color: var(--text); 
+                       border: 1px solid var(--primary); border-radius: 6px;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: var(--text); margin-bottom: 8px;">Alasan Pengurangan:</label>
+                <textarea id="penalty-reason" placeholder="Contoh: Tidak respon sebelum match, toxic, dll." 
+                          style="width: 100%; padding: 10px; background: var(--secondary); color: var(--text); 
+                          border: 1px solid var(--primary); border-radius: 6px; min-height: 80px;"></textarea>
+            </div>
+            <button style="width: 100%; padding: 12px; background: var(--danger); color: white; 
+                    border: none; border-radius: 8px; font-weight: bold;"
+                    onclick="applyPenalty()">
+                ⚠️ TERAPKAN PENGURANGAN POIN
+            </button>
+        `;
+        
+        // Show existing penalties
+        if (penalties.length > 0) {
+            html += '<div style="margin-top: 30px;">';
+            html += '<h4 style="color: var(--warning); margin-bottom: 15px;">Pengurangan Poin yang Aktif:</h4>';
+            
+            penalties.forEach((penalty, index) => {
+                const player = players.find(p => p.id === penalty.playerId);
+                html += `
+                    <div style="padding: 10px; background: rgba(244, 67, 54, 0.1); border-radius: 6px; margin-bottom: 10px;">
+                        <div style="font-weight: bold;">${player ? player.name : 'Unknown'}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">
+                            -${penalty.points} poin • ${penalty.reason} • ${penalty.date}
+                        </div>
+                        <button style="margin-top: 5px; padding: 5px 10px; background: transparent; 
+                                color: var(--danger); border: 1px solid var(--danger); border-radius: 4px; font-size: 12px;"
+                                onclick="removePenalty(${index})">
+                            HAPUS
+                        </button>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+        }
+        
+        document.getElementById('admin-content').innerHTML = html;
+    }
+
+    // Global function for applying penalty
+    window.applyPenalty = function() {
+        const playerId = parseInt(document.getElementById('penalty-player').value);
+        const points = parseInt(document.getElementById('penalty-points').value);
+        const reason = document.getElementById('penalty-reason').value.trim();
+        
+        if (!playerId || isNaN(points) || points < 1 || !reason) {
+            alert('Harap isi semua data dengan benar!');
+            return;
+        }
+        
+        const player = players.find(p => p.id === playerId);
+        if (!player) {
+            alert('Pemain tidak ditemukan!');
+            return;
+        }
+        
+        if (confirm(`Kurangi ${points} poin dari ${player.name}?\nAlasan: ${reason}`)) {
+            penalties.push({
+                playerId: playerId,
+                points: points,
+                reason: reason,
+                date: new Date().toLocaleDateString('id-ID')
+            });
+            
+            localStorage.setItem('zbc_penalties', JSON.stringify(penalties));
+            managePenalties();
+            alert('✅ Pengurangan poin berhasil diterapkan!');
+        }
+    };
+
+    // Global function for removing penalty
+    window.removePenalty = function(index) {
+        if (confirm('Hapus pengurangan poin ini?')) {
+            penalties.splice(index, 1);
+            localStorage.setItem('zbc_penalties', JSON.stringify(penalties));
+            managePenalties();
+        }
+    };
+
+    function viewStats() {
+        let html = '<h3 style="color: var(--primary); margin-bottom: 20px;">📊 STATISTIK PEMAIN</h3>';
+        
+        // Calculate player statistics
+        const playerStats = {};
+        
+        players.forEach(player => {
+            playerStats[player.id] = {
+                name: player.name,
+                group: player.group,
+                matches: 0,
+                wins: 0,
+                draws: 0,
+                losses: 0,
+                goalsFor: 0,
+                goalsAgainst: 0,
+                points: 0
+            };
+        });
+        
+        matches.forEach(match => {
+            if (match.played) {
+                const homeStats = playerStats[match.home.id];
+                const awayStats = playerStats[match.away.id];
+                
+                homeStats.matches++;
+                awayStats.matches++;
+                homeStats.goalsFor += match.homeScore;
+                homeStats.goalsAgainst += match.awayScore;
+                awayStats.goalsFor += match.awayScore;
+                awayStats.goalsAgainst += match.homeScore;
+                
+                if (match.homeScore > match.awayScore) {
+                    homeStats.wins++;
+                    homeStats.points += 3;
+                    awayStats.losses++;
+                } else if (match.homeScore < match.awayScore) {
+                    awayStats.wins++;
+                    awayStats.points += 3;
+                    homeStats.losses++;
+                } else {
+                    homeStats.draws++;
+                    awayStats.draws++;
+                    homeStats.points += 1;
+                    awayStats.points += 1;
+                }
+            }
+        });
+        
+        // Apply penalties
+        penalties.forEach(penalty => {
+            if (playerStats[penalty.playerId]) {
+                playerStats[penalty.playerId].points -= penalty.points;
+                if (playerStats[penalty.playerId].points < 0) {
+                    playerStats[penalty.playerId].points = 0;
+                }
+            }
+        });
+        
+        const statsArray = Object.values(playerStats);
+        
+        // Sort by points
+        statsArray.sort((a, b) => b.points - a.points);
+        
+        // Top scorers
+        statsArray.sort((a, b) => b.goalsFor - a.goalsFor);
+        const topScorers = statsArray.slice(0, 5);
+        
+        html += `
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">🏆 TOP SCORERS</h4>
+                <div style="background: var(--secondary-light); border-radius: 8px; padding: 15px;">
+        `;
+        
+        topScorers.forEach((player, index) => {
+            html += `
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; 
+                        border-bottom: ${index < 4 ? '1px solid rgba(255,255,255,0.1)' : 'none'};">
+                    <div>${index + 1}. ${player.name} (Grup ${player.group})</div>
+                    <div style="color: var(--primary); font-weight: bold;">${player.goalsFor} gol</div>
+                </div>
+            `;
+        });
+        
+        html += '</div></div>';
+        
+        // Most wins
+        statsArray.sort((a, b) => b.wins - a.wins);
+        const mostWins = statsArray.slice(0, 5);
+        
+        html += `
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">👑 MOST WINS</h4>
+                <div style="background: var(--secondary-light); border-radius: 8px; padding: 15px;">
+        `;
+        
+        mostWins.forEach((player, index) => {
+            html += `
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; 
+                        border-bottom: ${index < 4 ? '1px solid rgba(255,255,255,0.1)' : 'none'};">
+                    <div>${index + 1}. ${player.name} (Grup ${player.group})</div>
+                    <div style="color: var(--primary); font-weight: bold;">${player.wins} menang</div>
+                </div>
+            `;
+        });
+        
+        html += '</div></div>';
+        
+        // Tournament summary
+        const totalMatches = matches.length;
+        const playedMatches = matches.filter(m => m.played).length;
+        const totalGoals = matches.reduce((total, match) => {
+            return total + (match.homeScore || 0) + (match.awayScore || 0);
+        }, 0);
+        
+        // Hitung statistik per grup
+        const groupStats = {};
+        players.forEach(player => {
+            if (!groupStats[player.group]) {
+                groupStats[player.group] = { players: 0, matches: 0 };
+            }
+            groupStats[player.group].players += 1;
+        });
+        
+        matches.forEach(match => {
+            if (!groupStats[match.group]) {
+                groupStats[match.group] = { players: 0, matches: 0 };
+            }
+            groupStats[match.group].matches += 1;
+        });
+        
+        html += `
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">📈 RINGKASAN TOURNAMENT</h4>
+                <div style="background: var(--secondary-light); border-radius: 8px; padding: 15px;">
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <div>Total Pemain</div>
+                        <div style="color: var(--primary); font-weight: bold;">48</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <div>Total Pertandingan</div>
+                        <div style="color: var(--primary); font-weight: bold;">${totalMatches}</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <div>Pertandingan Selesai</div>
+                        <div style="color: var(--primary); font-weight: bold;">${playedMatches}</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <div>Total Gol</div>
+                        <div style="color: var(--primary); font-weight: bold;">${totalGoals}</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <div>Laporan Skor Pemain</div>
+                        <div style="color: var(--primary); font-weight: bold;">${playerScores.length}</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                        <div>Deadline</div>
+                        <div style="color: var(--primary); font-weight: bold;">17 Jan 2026</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">📊 STATISTIK PER GRUP</h4>
+                <div style="background: var(--secondary-light); border-radius: 8px; padding: 15px;">
+        `;
+        
+        Object.keys(groupStats).sort().forEach(groupName => {
+            const stats = groupStats[groupName];
+            const groupMatches = matches.filter(m => m.group === groupName);
+            const playedGroupMatches = groupMatches.filter(m => m.played).length;
+            
+            html += `
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; 
+                        border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <div>Grup ${groupName}</div>
+                    <div style="color: var(--primary); font-weight: bold;">
+                        ${stats.players} pemain • ${playedGroupMatches}/${groupMatches.length} match selesai
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += '</div></div>';
+        
+        document.getElementById('admin-content').innerHTML = html;
+    }
+
+    // Logout
+    function logout() {
+        showLoading();
+        
+        setTimeout(() => {
+            currentUser = null;
+            isAdmin = false;
+            localStorage.removeItem('zbc_current_user');
+            localStorage.removeItem('zbc_is_admin');
+            showLoginScreen();
+            hideLoading();
+        }, 300);
+    }
+
+    // Loading functions
+    function showLoading() {
+        document.getElementById('loading').style.display = 'flex';
+    }
+
+    function hideLoading() {
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+        }, 200);
+    }
+
+    // Fix bug function
+    window.fixBug = function() {
+        showLoading();
+        
+        setTimeout(() => {
+            // Reset some localStorage items
+            localStorage.setItem('zbc_rules_agreed', 'true');
+            hasAgreedToRules = true;
+            
+            alert('✅ Bug fix diterapkan! Coba login kembali.');
+            hideLoading();
+        }, 500);
+    };
+</script>
+</body>
+</html>
